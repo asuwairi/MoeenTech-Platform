@@ -1,0 +1,94 @@
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+
+@layer base {
+  body {
+    @apply bg-brandgray-100 text-brand-800 antialiased transition-colors;
+  }
+
+  .dark body,
+  html.dark body {
+    @apply bg-black text-white;
+  }
+
+  html[lang="ar"] body {
+    font-family: "Noto Sans Arabic", system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-transparent bg-white shadow-[0_8px_30px_rgba(61,36,143,0.06)] dark:border-white/10 dark:bg-[#161616] dark:shadow-none;
+  }
+
+  .stat-card {
+    @apply rounded-2xl border border-transparent bg-white p-5 shadow-[0_8px_30px_rgba(61,36,143,0.06)] dark:border-white/10 dark:bg-[#161616];
+  }
+
+  .page-shell {
+    @apply min-h-screen bg-brandgray-100 dark:bg-black;
+  }
+
+  .heading {
+    @apply text-brand-800 dark:text-white;
+  }
+
+  .muted {
+    @apply text-slate-500 dark:text-slate-400;
+  }
+
+  .subtle {
+    @apply text-slate-400 dark:text-slate-500;
+  }
+
+  .eyebrow {
+    @apply text-sm font-medium text-brand-500;
+  }
+
+  .surface-soft {
+    @apply bg-brandgray-100 dark:bg-white/5;
+  }
+
+  .divider {
+    @apply border-brandgray-200 dark:border-white/10;
+  }
+
+  .track {
+    @apply bg-brandgray-200 dark:bg-white/10;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-500 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-600;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-brandgray-200 bg-white px-4 py-2.5 text-sm font-semibold text-brand-800 transition hover:bg-brandgray-100 dark:border-white/15 dark:bg-[#161616] dark:text-white dark:hover:bg-white/5;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply rounded-lg bg-brandgray-200 dark:bg-white/5;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply rounded-lg bg-brand-300 dark:bg-white/20;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}

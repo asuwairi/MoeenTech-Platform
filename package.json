@@ -1,0 +1,16 @@
+{
+  "name": "moeentech",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mo'eentech — Diabetic Foot Ulcer Clinical Decision Support System",
+  "scripts": {
+    "dev:physician": "cd apps/physician && flutter run -d chrome",
+    "dev:platform": "npm run dev --workspace=apps/platform",
+    "build": "npm run build --workspace=apps/platform",
+    "lint": "npm run lint --workspace=apps/platform"
+  },
+  "workspaces": [
+    "apps/platform",
+    "packages/*"
+  ]
+}
