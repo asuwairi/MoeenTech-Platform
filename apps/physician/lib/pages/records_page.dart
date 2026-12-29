@@ -53,6 +53,7 @@ class RecordsPage extends StatelessWidget {
                         ),
                         subtitle: Text(
                           '${s.symptoms}: ${c.symptoms.map((e) => s.symptom(e)).join(', ')}\n'
+                          '${s.medications}: ${c.medications.isEmpty ? s.medNone : c.medications.map(s.medication).join(', ')}\n'
                           '${s.images}: ${c.imageNote}',
                         ),
                         isThreeLine: true,

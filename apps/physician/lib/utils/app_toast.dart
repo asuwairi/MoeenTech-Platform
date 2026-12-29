@@ -21,6 +21,22 @@ class AppToast {
     );
   }
 
+  static void error({
+    required BuildContext context,
+    required String message,
+  }) {
+    toastification.show(
+      context: context,
+      type: ToastificationType.error,
+      style: ToastificationStyle.flat,
+      description: Text(message),
+      alignment: Alignment.topCenter,
+      autoCloseDuration: const Duration(seconds: 3),
+      icon: const Icon(Icons.error_outline),
+      showProgressBar: false,
+    );
+  }
+
   static void emergency({
     required BuildContext context,
     required String risk,

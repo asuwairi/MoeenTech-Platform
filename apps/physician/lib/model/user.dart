@@ -16,6 +16,7 @@ class HealthCheck {
   DateTime date;
   int painLevel;
   List<String> symptoms;
+  List<String> medications;
   String imageNote;
   String status;
 
@@ -27,6 +28,7 @@ class HealthCheck {
     required this.date,
     required this.painLevel,
     required this.symptoms,
+    this.medications = const [],
     required this.imageNote,
     this.status = 'Pending',
   });

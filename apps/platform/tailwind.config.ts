@@ -38,8 +38,13 @@ module.exports = {
         },
       },
       fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
-        arabic: ["Noto Sans Arabic", "system-ui", "sans-serif"],
+        sans: ["var(--font-inter)", "Inter", "system-ui", "sans-serif"],
+        arabic: [
+          "var(--font-arabic)",
+          "Noto Sans Arabic",
+          "system-ui",
+          "sans-serif",
+        ],
       },
     },
   },

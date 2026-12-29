@@ -110,12 +110,20 @@ export function PlatformSidebar() {
           </div>
         )}
         <a
-          href="http://localhost:8080"
+          href="/apps/physician/index.html"
           target="_blank"
           rel="noopener noreferrer"
           className="btn-primary w-full text-xs"
         >
           {t("openPhysicianApp")}
+        </a>
+        <a
+          href="/apps/patient/index.html"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-primary mt-2 w-full text-xs"
+        >
+          {t("openPatientApp")}
         </a>
       </div>
     </aside>

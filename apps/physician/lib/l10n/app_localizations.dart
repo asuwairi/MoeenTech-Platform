@@ -20,8 +20,7 @@ class S {
   final String _code;
 
   static S of(BuildContext context) {
-    final code = Localizations.localeOf(context).languageCode;
-    return S._(code);
+    return S._(AppLocale.locale.value.languageCode);
   }
 
   static S get current {
@@ -76,11 +75,24 @@ class S {
   String get chooseGallery => _t('chooseGallery');
   String get painLevel => _t('painLevel');
   String get selectSymptoms => _t('selectSymptoms');
+  String get medications => _t('medications');
+  String get medicationsHint => _t('medicationsHint');
+  String get medHypoglycemic => _t('medHypoglycemic');
+  String get medInsulin => _t('medInsulin');
+  String get medBoth => _t('medBoth');
+  String get medNone => _t('medNone');
+  String medication(String key) {
+    if (key == 'hypoglycemic') return medHypoglycemic;
+    if (key == 'insulin') return medInsulin;
+    return key;
+  }
   String get submitAnalysis => _t('submitAnalysis');
   String get already4Images => _t('already4Images');
   String get captureAtLeastOne => _t('captureAtLeastOne');
   String get imageReadySnack => _t('imageReadySnack');
   String get cameraError => _t('cameraError');
+  String get takePhoto => _t('takePhoto');
+  String get cameraPermissionDenied => _t('cameraPermissionDenied');
   String get checkSubmitted => _t('checkSubmitted');
 
   // Symptoms
@@ -115,7 +127,6 @@ class S {
   String get noPreviousCheckups => _t('noPreviousCheckups');
   String get labResults => _t('labResults');
   String get bloodSugar => _t('bloodSugar');
-  String get medications => _t('medications');
   String get symptoms => _t('symptoms');
   String get markReviewed => _t('markReviewed');
   String get images => _t('images');
@@ -131,7 +142,56 @@ class S {
   String get about => _t('about');
   String get aboutSubtitle => _t('aboutSubtitle');
 
+  // Patient chat
+  String get chats => _t('chats');
+  String get chatRequests => _t('chatRequests');
+  String get noChatRequests => _t('noChatRequests');
+  String get openChats => _t('openChats');
+  String get noOpenChats => _t('noOpenChats');
+  String get pastChats => _t('pastChats');
+  String get accept => _t('accept');
+  String get decline => _t('decline');
+  String get cancel => _t('cancel');
+  String get chatAcceptedToast => _t('chatAcceptedToast');
+  String get chatDeclinedToast => _t('chatDeclinedToast');
+  String get chatOffline => _t('chatOffline');
+  String get chatSendFailed => _t('chatSendFailed');
+  String get chatTypeMessage => _t('chatTypeMessage');
+  String get chatNoMessages => _t('chatNoMessages');
+  String get chatDeclinedLabel => _t('chatDeclinedLabel');
+  String get chatClosedLabel => _t('chatClosedLabel');
+  String get closeChat => _t('closeChat');
+  String get closeChatConfirm => _t('closeChatConfirm');
+
   static const _strings = <String, Map<String, String>>{
+    'chats': {'en': 'Patient chats', 'ar': 'محادثات المرضى'},
+    'chatRequests': {'en': 'Chat requests', 'ar': 'طلبات المحادثة'},
+    'noChatRequests': {'en': 'No pending requests.', 'ar': 'لا توجد طلبات معلّقة.'},
+    'openChats': {'en': 'Open chats', 'ar': 'المحادثات المفتوحة'},
+    'noOpenChats': {'en': 'No open chats.', 'ar': 'لا توجد محادثات مفتوحة.'},
+    'pastChats': {'en': 'Past chats', 'ar': 'محادثات سابقة'},
+    'accept': {'en': 'Accept', 'ar': 'قبول'},
+    'decline': {'en': 'Decline', 'ar': 'رفض'},
+    'cancel': {'en': 'Cancel', 'ar': 'إلغاء'},
+    'chatAcceptedToast': {'en': 'Chat accepted', 'ar': 'تم قبول المحادثة'},
+    'chatDeclinedToast': {'en': 'Request declined', 'ar': 'تم رفض الطلب'},
+    'chatOffline': {
+      'en': 'Cannot reach the server.',
+      'ar': 'تعذر الوصول إلى الخادم.',
+    },
+    'chatSendFailed': {
+      'en': 'Message was not sent. Please try again.',
+      'ar': 'لم يتم إرسال الرسالة. حاول مرة أخرى.',
+    },
+    'chatTypeMessage': {'en': 'Type a message', 'ar': 'اكتب رسالة'},
+    'chatNoMessages': {'en': 'No messages yet.', 'ar': 'لا توجد رسائل بعد.'},
+    'chatDeclinedLabel': {'en': 'Request declined', 'ar': 'تم رفض الطلب'},
+    'chatClosedLabel': {'en': 'This chat is closed.', 'ar': 'هذه المحادثة مغلقة.'},
+    'closeChat': {'en': 'Close chat', 'ar': 'إنهاء المحادثة'},
+    'closeChatConfirm': {
+      'en': 'The patient will no longer be able to message you in this chat.',
+      'ar': 'لن يتمكن المريض من مراسلتك في هذه المحادثة.',
+    },
     'appName': {'en': 'Health Monitoring', 'ar': 'المراقبة الصحية'},
     'welcomeTitle': {
       'en': 'Welcome, Doctor',
@@ -191,6 +251,18 @@ class S {
     },
     'painLevel': {'en': 'Pain Level', 'ar': 'مستوى الألم'},
     'selectSymptoms': {'en': 'Select Symptoms', 'ar': 'اختر الأعراض'},
+    'medications': {'en': 'Medications', 'ar': 'الأدوية'},
+    'medicationsHint': {
+      'en': 'Select hypoglycemic agents, insulin, or both chips if the patient takes both.',
+      'ar': 'حدد خافضات السكر أو الإنسولين، أو الاثنين معًا إذا كان المريض يأخذ كليهما.',
+    },
+    'medHypoglycemic': {
+      'en': 'Hypoglycemic agents',
+      'ar': 'خافضات السكر',
+    },
+    'medInsulin': {'en': 'Insulin', 'ar': 'إنسولين'},
+    'medBoth': {'en': 'Both', 'ar': 'كلاهما'},
+    'medNone': {'en': 'None recorded', 'ar': 'غير مسجّل'},
     'submitAnalysis': {
       'en': 'Submit for Analysis',
       'ar': 'إرسال للتحليل',
@@ -208,6 +280,11 @@ class S {
       'ar': 'تم رفع الصورة للتحليل',
     },
     'cameraError': {'en': 'Camera error', 'ar': 'خطأ في الكاميرا'},
+    'takePhoto': {'en': 'Take photo', 'ar': 'التقط صورة'},
+    'cameraPermissionDenied': {
+      'en': 'Camera access was blocked. Allow the camera in the browser address bar, then try again.',
+      'ar': 'تم حظر الكاميرا. اسمح بالوصول من شريط العنوان ثم حاول مرة أخرى.',
+    },
     'checkSubmitted': {
       'en': 'Assessment submitted for analysis',
       'ar': 'تم إرسال التقييم للتحليل',
@@ -311,7 +388,6 @@ class S {
     },
     'labResults': {'en': 'Lab Results', 'ar': 'نتائج المختبر'},
     'bloodSugar': {'en': 'Blood Sugar', 'ar': 'سكر الدم'},
-    'medications': {'en': 'Meds', 'ar': 'الأدوية'},
     'symptoms': {'en': 'Symptoms', 'ar': 'الأعراض'},
     'markReviewed': {'en': 'Mark Reviewed', 'ar': 'تمت المراجعة'},
     'images': {'en': 'Images', 'ar': 'الصور'},

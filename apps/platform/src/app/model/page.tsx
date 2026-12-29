@@ -7,7 +7,7 @@ import { usePreferences } from "@/lib/preferences";
 const MODEL_INFO = {
   name: "EfficientNet-B3",
   version: "v2.1.0",
-  architecture: "EfficientNet-B3 (ImageNet pretrained, fine-tuned on DFU)",
+  architecture: "EfficientNet-B3 (ImageNet pretrained, fine tuned on DFU)",
   inputSize: "224 × 224 RGB",
   classes: "Normal (0) · Ulcer (1)",
   trainingDataset: "DFU + DFUC2020",

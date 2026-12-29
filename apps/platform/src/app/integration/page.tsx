@@ -16,37 +16,37 @@ export default function IntegrationPage() {
     {
       name: "epDemographics",
       endpoint: "GET /api/bestcare/patients/{mrn}",
-      status: "connected",
-      latency: "124ms",
+      status: "disconnected",
+      latency: "—",
     },
     {
       name: "epLabs",
       endpoint: "GET /api/bestcare/labs/{mrn}",
-      status: "connected",
-      latency: "98ms",
+      status: "disconnected",
+      latency: "—",
     },
     {
       name: "epHistory",
       endpoint: "GET /api/bestcare/history/{mrn}",
-      status: "connected",
-      latency: "112ms",
+      status: "disconnected",
+      latency: "—",
     },
     {
       name: "epSaveAssessment",
       endpoint: "POST /api/bestcare/assessments",
-      status: "connected",
-      latency: "156ms",
+      status: "disconnected",
+      latency: "—",
     },
     {
       name: "epDocumentation",
       endpoint: "POST /api/bestcare/documentation",
-      status: "connected",
-      latency: "143ms",
+      status: "disconnected",
+      latency: "—",
     },
     {
       name: "epOfflineSync",
       endpoint: "POST /api/bestcare/sync",
-      status: "connected",
+      status: "disconnected",
       latency: "—",
     },
   ];
@@ -56,50 +56,7 @@ export default function IntegrationPage() {
     action: MessageKey;
     mrn: string;
     status: "success" | "warning";
-  }[] = [
-    {
-      time: "10:42:15",
-      action: "logSaveInsights",
-      mrn: "MRN-10482",
-      status: "success",
-    },
-    {
-      time: "10:30:08",
-      action: "logDemographics",
-      mrn: "MRN-20931",
-      status: "success",
-    },
-    {
-      time: "10:15:44",
-      action: "logDocSynced",
-      mrn: "MRN-31567",
-      status: "success",
-    },
-    {
-      time: "09:58:22",
-      action: "logAssessmentSaved",
-      mrn: "MRN-42108",
-      status: "success",
-    },
-    {
-      time: "09:45:01",
-      action: "logTimeout",
-      mrn: "MRN-10482",
-      status: "warning",
-    },
-    {
-      time: "09:44:58",
-      action: "logOffline",
-      mrn: "—",
-      status: "warning",
-    },
-    {
-      time: "09:45:12",
-      action: "logSyncResumed",
-      mrn: "MRN-10482",
-      status: "success",
-    },
-  ];
+  }[] = [];
 
   return (
     <PlatformShell>
@@ -114,19 +71,19 @@ export default function IntegrationPage() {
           <div className="stat-card">
             <p className="text-sm subtle">{t("connectionStatus")}</p>
             <div className="mt-2 flex items-center gap-2">
-              <span className="h-3 w-3 rounded-full bg-mint-300" />
-              <span className="text-xl font-bold text-emerald-700 dark:text-emerald-400">
-                {t("connected")}
+              <span className="h-3 w-3 rounded-full bg-slate-400" />
+              <span className="text-xl font-bold text-slate-500 dark:text-slate-400">
+                {t("disconnected")}
               </span>
             </div>
           </div>
           <div className="stat-card">
             <p className="text-sm subtle">{t("avgLatency")}</p>
-            <p className="mt-2 text-xl font-bold heading">127ms</p>
+            <p className="mt-2 text-xl font-bold heading">—</p>
           </div>
           <div className="stat-card">
             <p className="text-sm subtle">{t("syncSuccessRate")}</p>
-            <p className="mt-2 text-xl font-bold heading">99.2%</p>
+            <p className="mt-2 text-xl font-bold heading">0%</p>
           </div>
         </div>
 
@@ -150,8 +107,8 @@ export default function IntegrationPage() {
                 </div>
                 <div className="flex items-center gap-4">
                   <span className="text-xs text-slate-500">{ep.latency}</span>
-                  <span className="rounded-full bg-mint-100 px-2.5 py-0.5 text-xs font-medium text-emerald-700 dark:bg-mint-200/20 dark:text-mint-200">
-                    {t("connected")}
+                  <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600 dark:bg-white/10 dark:text-slate-300">
+                    {t("disconnected")}
                   </span>
                 </div>
               </div>
@@ -163,6 +120,11 @@ export default function IntegrationPage() {
           <h2 className="mb-4 text-lg font-semibold heading">{t("syncLog")}</h2>
           <p className="mb-3 text-xs text-slate-500">{t("syncLogNote")}</p>
           <div className="space-y-2">
+            {syncLog.length === 0 && (
+              <p className="rounded-lg bg-slate-50 px-4 py-3 text-sm text-slate-500 dark:bg-slate-800/40">
+                {t("noRecentSync")}
+              </p>
+            )}
             {syncLog.map((log, i) => (
               <div
                 key={i}

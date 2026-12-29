@@ -23,6 +23,7 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
+      fontFamily: 'NotoSansArabic',
       scaffoldBackgroundColor: AppColors.surfaceLight,
       appBarTheme: const AppBarTheme(
         backgroundColor: AppColors.white,
@@ -73,6 +74,7 @@ class AppTheme {
       useMaterial3: true,
       brightness: Brightness.dark,
       colorScheme: scheme,
+      fontFamily: 'NotoSansArabic',
       scaffoldBackgroundColor: AppColors.surfaceDark,
       appBarTheme: const AppBarTheme(
         backgroundColor: AppColors.black,

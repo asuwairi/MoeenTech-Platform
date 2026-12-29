@@ -183,6 +183,11 @@ class ResultsPage extends StatelessWidget {
                                 '${s.painLevel}: ${check.painLevel} · ${s.symptoms}: ${check.symptoms.map((e) => s.symptom(e)).join(', ')}',
                                 style: const TextStyle(fontSize: 13),
                               ),
+                              const SizedBox(height: 4),
+                              Text(
+                                '${s.medications}: ${check.medications.isEmpty ? s.medNone : check.medications.map(s.medication).join(', ')}',
+                                style: const TextStyle(fontSize: 13),
+                              ),
                               const SizedBox(height: 8),
                               Text(s.riskRecommendation(result.risk)),
                             ],

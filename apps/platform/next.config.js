@@ -1,6 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   transpilePackages: ["@moeentech/shared"],
+  skipTrailingSlashRedirect: true,
   images: {
     unoptimized: true,
   },
@@ -10,6 +11,16 @@ const nextConfig = {
       { source: "/roadmap/:path*", destination: "/", permanent: false },
       { source: "/project", destination: "/", permanent: false },
       { source: "/project/:path*", destination: "/", permanent: false },
+    ];
+  },
+  async headers() {
+    return [
+      {
+        source: "/apps/:path*",
+        headers: [
+          { key: "Cache-Control", value: "no-store" },
+        ],
+      },
     ];
   },
 };

@@ -36,6 +36,9 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
+    return ValueListenableBuilder<Locale>(
+      valueListenable: AppLocale.locale,
+      builder: (context, _, _) {
     final theme = Theme.of(context);
     final s = S.of(context);
     return Scaffold(
@@ -144,6 +147,8 @@ class _LoginPageState extends State<LoginPage> {
           ),
         ),
       ),
+    );
+      },
     );
   }
 }

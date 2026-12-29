@@ -7,6 +7,9 @@ class SettingsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return ValueListenableBuilder<Locale>(
+      valueListenable: AppLocale.locale,
+      builder: (context, _, _) {
     final s = S.of(context);
     return Scaffold(
       appBar: AppBar(title: Text(s.settings)),
@@ -73,6 +76,8 @@ class SettingsPage extends StatelessWidget {
           ),
         ],
       ),
+    );
+      },
     );
   }
 }

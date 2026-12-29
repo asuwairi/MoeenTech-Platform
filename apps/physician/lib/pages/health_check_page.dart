@@ -7,6 +7,7 @@ import '../model/user.dart';
 import '../services/api_service.dart';
 import '../utils/app_toast.dart';
 import '../utils/horizons.dart';
+import '../widgets/live_camera.dart';
 
 class HealthCheckPage extends StatefulWidget {
   final User doctor;
@@ -21,6 +22,7 @@ class _HealthCheckPageState extends State<HealthCheckPage> {
   final _patientMrnCtrl = TextEditingController();
   int _pain = 3;
   final Set<String> _selectedSymptoms = {};
+  final Set<String> _selectedMeds = {};
   final List<Uint8List?> _images = List.filled(4, null);
   final List<String?> _statusKeys = List.filled(4, null);
   final List<bool> _uploading = List.filled(4, false);
@@ -54,12 +56,13 @@ class _HealthCheckPageState extends State<HealthCheckPage> {
       return;
     }
     try {
-      final picker = ImagePicker();
-      final file = await picker.pickImage(
-        source: ImageSource.camera,
-        imageQuality: 80,
+      final bytes = await captureWithCamera(context);
+      if (bytes == null || !mounted) return;
+      final file = XFile.fromData(
+        bytes,
+        name: 'capture_$emptyIndex.jpg',
+        mimeType: 'image/jpeg',
       );
-      if (file == null) return;
       await _setImage(emptyIndex, file);
     } catch (e) {
       if (mounted) {
@@ -142,6 +145,7 @@ class _HealthCheckPageState extends State<HealthCheckPage> {
       date: DateTime.now(),
       painLevel: _pain,
       symptoms: _selectedSymptoms.toList(),
+      medications: _selectedMeds.toList(),
       imageNote: '${_images.where((b) => b != null).length}',
     );
     MockDb.checks.insert(0, check);
@@ -164,8 +168,10 @@ class _HealthCheckPageState extends State<HealthCheckPage> {
       'pain': _pain,
       'painLevel': _pain,
       'symptoms': _selectedSymptoms.toList(),
+      'medications': _selectedMeds.toList(),
       'risk': riskKey,
       'imageCount': imageCount,
+      'source': 'physician-app',
       'horizons': {
         'h24': {
           'probability': horizons.h24.probability,
@@ -210,6 +216,7 @@ class _HealthCheckPageState extends State<HealthCheckPage> {
       _isSubmitting = false;
       _pain = 3;
       _selectedSymptoms.clear();
+      _selectedMeds.clear();
       for (var i = 0; i < 4; i++) {
         _images[i] = null;
         _statusKeys[i] = null;
@@ -443,6 +450,46 @@ class _HealthCheckPageState extends State<HealthCheckPage> {
                 ),
               );
             }).toList(),
+          ),
+          const SizedBox(height: 16),
+          Text(s.medications, style: theme.textTheme.titleMedium),
+          const SizedBox(height: 4),
+          Text(
+            s.medicationsHint,
+            style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
+          ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              FilterChip(
+                label: Text(s.medHypoglycemic),
+                selected: _selectedMeds.contains('hypoglycemic'),
+                onSelected: (val) => setState(() {
+                  if (val) {
+                    _selectedMeds.add('hypoglycemic');
+                  } else {
+                    _selectedMeds.remove('hypoglycemic');
+                  }
+                }),
+                selectedColor: AppColors.secondary,
+                checkmarkColor: Colors.black,
+              ),
+              FilterChip(
+                label: Text(s.medInsulin),
+                selected: _selectedMeds.contains('insulin'),
+                onSelected: (val) => setState(() {
+                  if (val) {
+                    _selectedMeds.add('insulin');
+                  } else {
+                    _selectedMeds.remove('insulin');
+                  }
+                }),
+                selectedColor: AppColors.secondary,
+                checkmarkColor: Colors.black,
+              ),
+            ],
           ),
           const SizedBox(height: 24),
           SizedBox(

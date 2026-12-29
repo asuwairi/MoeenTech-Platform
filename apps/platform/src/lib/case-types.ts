@@ -3,7 +3,8 @@ import type { AssessmentCase } from "@moeentech/shared";
 export type StoredCase = AssessmentCase & {
   painLevel?: number;
   symptoms?: string[];
-  source?: "seed" | "physician-app";
+  medications?: string[];
+  source?: "seed" | "physician-app" | "patient-app";
 };
 
 export type IncomingCase = {
@@ -17,9 +18,11 @@ export type IncomingCase = {
   pain?: number;
   painLevel?: number;
   symptoms?: string[];
+  medications?: string[];
   risk?: string;
   riskLevel?: string;
   imageCount?: number;
   prediction?: "normal" | "ulcer";
   confidence?: number;
+  source?: "physician-app" | "patient-app";
 };

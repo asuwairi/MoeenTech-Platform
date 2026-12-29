@@ -5,6 +5,7 @@
   "description": "Mo'eentech — Diabetic Foot Ulcer Clinical Decision Support System",
   "scripts": {
     "dev:physician": "cd apps/physician && flutter run -d chrome",
+    "dev:patient": "cd apps/patient && flutter run -d chrome --web-port=8081",
     "dev:platform": "npm run dev --workspace=apps/platform",
     "build": "npm run build --workspace=apps/platform",
     "lint": "npm run lint --workspace=apps/platform"

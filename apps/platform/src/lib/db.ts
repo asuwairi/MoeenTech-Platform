@@ -14,7 +14,9 @@ type DbShape = {
   cases: StoredCase[];
 };
 
-const DATA_DIR = path.join(process.cwd(), "data");
+const DATA_DIR = process.cwd().includes(`${path.sep}apps${path.sep}platform`)
+  ? path.join(process.cwd(), "data")
+  : path.join(process.cwd(), "apps", "platform", "data");
 const DB_PATH = path.join(DATA_DIR, "local-db.json");
 
 async function ensureDb(): Promise<DbShape> {
@@ -151,7 +153,9 @@ export async function createCase(input: IncomingCase): Promise<StoredCase> {
     }),
     painLevel: pain,
     symptoms,
-    source: "physician-app",
+    medications: input.medications ?? [],
+    source:
+      input.source === "patient-app" ? "patient-app" : "physician-app",
   };
 
   db.cases.unshift(stored);
@@ -203,7 +207,9 @@ export async function buildAnalytics(): Promise<{
       highRisk: cases.filter(
         (c) => c.riskLevel === "high" || c.riskLevel === "critical"
       ).length,
-      fromApp: cases.filter((c) => c.source === "physician-app").length,
+      fromApp: cases.filter(
+        (c) => c.source === "physician-app" || c.source === "patient-app"
+      ).length,
     },
   };
 }

@@ -22,6 +22,9 @@ class _OnboardingPageState extends State<OnboardingPage> {
 
   @override
   Widget build(BuildContext context) {
+    return ValueListenableBuilder<Locale>(
+      valueListenable: AppLocale.locale,
+      builder: (context, _, _) {
     final scheme = Theme.of(context).colorScheme;
     final s = S.of(context);
     final pages = [
@@ -106,6 +109,8 @@ class _OnboardingPageState extends State<OnboardingPage> {
           ],
         ),
       ),
+    );
+      },
     );
   }
 }
