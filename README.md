@@ -34,3 +34,4 @@ flutter run -d chrome --web-port=8080
 npm run dev:platform
 # → http://localhost:3001
 ```
+# Mo-eentech-Platform
